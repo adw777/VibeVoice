@@ -78,42 +78,9 @@ async def making(model_path, speaker_names, text_input):
     audio_segments_in_tensors = outputs.speech_outputs[0].detach().cpu().float()
 
     audio_segments_in_numpy = audio_segments_in_tensors.numpy()
-    # io.BytesIO()
-    ## ------- Apporahc of saving it first in the Buffer, 
-    # print(f"writing in Buffer MEm")
-    # audio_bytes = io.BytesIO()
-
-    # # sf.write(audio_bytes, audio_segments_in_numpy, samplerate=22050, format="WAV") 
-    # # sf.write(audio_bytes, audio_segments_in_numpy, samplerate=22050, format="WAV", subtype="PCM_16")
-    # with sf.SoundFile(
-    # audio_bytes,
-    # mode="w",
-    # samplerate=22050,
-    # channels=1 if audio_segments_in_numpy.ndim == 1 else audio_segments_in_numpy.shape[1],
-    # format="WAV",
-    # subtype="PCM_16",
-    # ) as f:
-    #     f.write(audio_segments_in_numpy)
-    # # processor.save_audio(outputs.speech_outputs[0], output_path=audio_bytes)
-    # # processor.save_audio(outputs.speech_outputs[0], output_path=audio_bytes)
-    # audio_bytes.seek(0)
-    # ------------------- 
-
-    # return audio_bytes
+    
     print(f"556 - going to play")
 
-    
-
-    # in the outputs.speech_outputs[0] have tpype = Tensors not in Numpy array
-    # -------
-    # audio_segment = AudioSegment.from_file(audio_bytes, format="wav")
-    # print(f"waveAudio = {audio_segment}")
-    # play(audio_segment)
-    # ---------
-
-    # audio_np = outputs.speech_outputs[0].cpu().numpy()
-    # audio_np = outputs.speech_outputs[0].to(torch.float32).cpu().numpy()
-    # Convert tensor -> numpy (float32, 1D mono)
     audio_np = outputs.speech_outputs[0].detach().cpu().float().numpy()
 
     print("Audio shape:", audio_np.shape)
@@ -128,17 +95,3 @@ async def making(model_path, speaker_names, text_input):
     sd.wait()
 
 asyncio.run(making(model_path="VibeVoice-1.5B", speaker_names=["Alice"], text_input="Speaker 1: Good morning, everyone. I hope you're all doing well today. I just wanted to take a moment to talk about the importance of staying curious and open-minded. In a world that's constantly changing, it's our ability to adapt and keep learning that keeps us ahead. Whether it's reading a new book, exploring a different culture, or just having a conversation with someone who thinks differently—these experiences shape who we are. So, let's not be afraid to ask questions and challenge what we think we know."))
-
-# audio_data = making(model_path="VibeVoice-1.5B", speaker_names=["Alice"], text_input="Speaker 1: Good morning, everyone. I hope you're all doing well today. I just wanted to take a moment to talk about the importance of staying curious and open-minded. In a world that's constantly changing, it's our ability to adapt and keep learning that keeps us ahead. Whether it's reading a new book, exploring a different culture, or just having a conversation with someone who thinks differently—these experiences shape who we are. So, let's not be afraid to ask questions and challenge what we think we know.")
-
-# async def main():
-#     audio_data = await making(
-#         model_path="VibeVoice-1.5B",
-#         speaker_names=["Alice"],
-#         text_input="Speaker 1: Hello!"
-#     )
-#     # print(audio_data)
-
-# # Then run the async main
-# import asyncio
-# asyncio.run(main())

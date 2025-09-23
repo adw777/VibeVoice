@@ -88,7 +88,7 @@ async def generate_audio(
     # Save result
     output_filename = os.path.splitext(os.path.basename(temp_txt_path))[0] + "_generated.wav"
     output_path = os.path.join(tempfile.gettempdir(), output_filename)
-
+    
     processor.save_audio(outputs.speech_outputs[0], output_path=output_path)
 
     return FileResponse(output_path, media_type="audio/wav", filename=output_filename)
